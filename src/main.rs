@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use clap::Parser;
+use clap::{CommandFactory, Parser};
 
 mod classifier;
 mod cli;
@@ -24,6 +24,16 @@ fn default_vault_dir() -> PathBuf {
 }
 
 fn main() -> anyhow::Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("completions") {
+        clap_complete::generate(
+            clap_complete_nushell::Nushell,
+            &mut cli::Cli::command(),
+            "cnbl",
+            &mut std::io::stdout(),
+        );
+        return Ok(());
+    }
+
     let args = cli::Cli::parse();
 
     match args.command {
