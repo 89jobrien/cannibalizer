@@ -2,12 +2,7 @@ use std::path::PathBuf;
 
 use clap::{CommandFactory, Parser};
 
-mod classifier;
-mod cli;
-mod cmd;
-mod ecosystem;
-mod model;
-mod scanner;
+use cnbl::{cli, cmd};
 
 fn default_repo_map() -> PathBuf {
     let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
