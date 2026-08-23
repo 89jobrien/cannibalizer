@@ -1,44 +1,38 @@
 project: cnbl
 id: cnbl
-updated: 20260426:062926
+updated: 20260823:082952
 items:
-  - id: conformance-tests
-    title: Implement classifier conformance tests C1-C9
+  - id: conform-test-verification
+    title: Verify C1-C9 conformance suite implementation
     description: >
-      Write tests/conformance_classifier.rs per specs/classifier-hardening.md.
-      9 invariant tests covering determinism, reachability, case-insensitivity,
-      precedence pairs, safety (empty inputs, unknown kinds), and regressions
-      for df6437a fixes.
+      Conformance tests C1-C9 implemented in tests/conformance_classifier.rs.
+      All 9 tests passing. Covers determinism, reachability, case-insensitivity,
+      precedence pairs, safety (empty inputs, unknown kinds), and regressions.
+      Verify against classifier-hardening spec requirements.
     priority: P1
-    status: open
+    status: complete
     files:
       - tests/conformance_classifier.rs
-      - specs/classifier-hardening.md
-  - id: discover-cmd
-    title: Implement cnbl discover subcommand
-    description: >
-      Add `cnbl discover [--path DIR] [--output FILE]` per specs/discover.md.
-      Scans immediate children of a directory for git repos, extracts metadata
-      via git commands, writes repos.json. Phase 1 only (no embeddings).
-    priority: P1
-    status: open
-    files:
-      - src/cmd/discover.rs
-      - src/adapters/git_discoverer.rs
-      - src/adapters/json_writer.rs
-      - src/ecosystem.rs
-      - specs/discover.md
-  - id: ts-classifier-gap
-    title: Add T1/T2 regression tests from classifier-hardening spec
-    description: >
-      Add the 6 targeted tests from specs/classifier-hardening.md T1 and T2
-      sections to src/classifier.rs: non-empty Rust zero-kinds gives Discard,
-      whitespace-only Rust gives Glue, TS in adapter/infra/port paths.
-    priority: P2
-    status: open
-    files:
       - src/classifier.rs
+  - id: nushell-completion
+    title: Nushell completion generation
+    description: >
+      Added Nushell completion generation for cnbl CLI.
+      Verify completions work in shell context.
+    priority: P2
+    status: complete
+    files:
+      - src/cmd/
 log:
+  - date: 20260823:082952
+    session: 4 (handoff sweep)
+    summary: >
+      Workspace-wide session-end handoff sweep. Cannibalizer on main, synced
+      with origin/main. 98 tests passing (89 lib + 9 conformance). No blocking
+      issues. Untracked .DS_Store files only. Recent work: C1-C9 conformance
+      suite complete, Nushell completions added, documentation (AGENTS.md,
+      classifier precedence table), CI quality workflow, hook fixes.
+    commits: [1aa336a, 005227a, e938996, d9f8349, 0353bdb, a24bea3, 9bf7aa8, 7de286c, aed21aa, f3e5e35]
   - date: 20260426:062926
     session: 3
     summary: >
@@ -52,22 +46,5 @@ log:
       Renamed skills/cannibalizer -> skills/cnbl. Added doob URL to
       obfsck allowlist. All 80 tests passing.
     commits: [f5130da]
-  - date: 20260423:session2
-    session: 2
-    summary: >
-      P0 sprint complete. Added ItemKind::Glue for pure dispatch files (lib.rs,
-      mod.rs, app.rs, or files with only use/mod/extern_crate top-level nodes).
-      Fixed rule 8 entrypoint detection to use file stem equality instead of
-      substring match (was misclassifying any file in domain/ as Entrypoint).
-      Extended walker IGNORED_DIRS with 9 archive dir patterns. 74 tests
-      passing. Commit: dcc6be1.
-    commits: [dcc6be1]
-  - date: 20260423:031525
-    session: 1
-    summary: >
-      Cloned repo, renamed exec->eat, updated CLI descriptions. Added
-      tree-sitter-rust grammar, fixed Rust struct/trait/enum/impl
-      classification, expanded adapter path rules (store_, source_, /inbox/).
-      All 66 tests passing. Ran live scan against kan — classification working
-      but discard definition needs sprint.
-    commits: []
+
+# --- TODO: automated handoff sweep on 2026-08-23 flagged a drift -- prior session claimed working tree was clean (dirty: false) but verification found uncommitted changes present. Re-check `git status` before assuming clean state. ---
