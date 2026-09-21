@@ -1,3 +1,5 @@
+//! Parses supported source files into top-level tree-sitter node kinds.
+
 use std::path::{Path, PathBuf};
 
 use crate::model::SourceLang;

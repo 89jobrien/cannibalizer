@@ -260,7 +260,7 @@ fn c7_unknown_kinds_give_discard() {
 fn c8_nonempty_rust_zero_kinds_not_glue() {
     let contents = [
         "fn main() {}",                   // valid but unparsed
-        "some content the parser missed", // garbage
+        "some content the parser missed", // invalid Rust-like text
         "   \n\n  \t  ",                  // whitespace-only (Glue OK)
     ];
     for raw in &contents {

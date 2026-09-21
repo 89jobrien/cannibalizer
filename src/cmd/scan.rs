@@ -1,3 +1,5 @@
+//! Scans source trees and emits classified harvest items as JSONL.
+
 use std::{
     collections::HashMap,
     io::{BufWriter, Write},

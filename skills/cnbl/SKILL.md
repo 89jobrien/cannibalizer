@@ -31,7 +31,7 @@ approving each transition.
 
 ## Pipeline
 
-```
+```text
 cnbl scan <repo> --output scan.jsonl --report
     |
     v  (user reviews scan report)

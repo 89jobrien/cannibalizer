@@ -1,6 +1,6 @@
 project: cnbl
 id: cnbl
-updated: 20260823:082952
+updated: 20260906:093437
 items:
   - id: conform-test-verification
     title: Verify C1-C9 conformance suite implementation
@@ -14,6 +14,29 @@ items:
     files:
       - tests/conformance_classifier.rs
       - src/classifier.rs
+  - id: discover-cmd
+    title: Implement cnbl discover subcommand
+    description: >
+      The Phase 1 command remains specified in specs/discover.md, but no
+      discover command implementation is present under src/. Add directory
+      scanning, git metadata extraction, and repos.json output per the spec.
+    priority: P1
+    status: open
+    files:
+      - specs/discover.md
+      - src/cli.rs
+      - src/cmd/
+  - id: ts-classifier-gap
+    title: Add T1/T2 regression tests from classifier-hardening spec
+    description: >
+      Regression coverage is present in both src/classifier.rs and
+      tests/conformance_classifier.rs for non-empty Rust with zero parsed
+      kinds, whitespace-only Rust, and TypeScript path precedence.
+    priority: P2
+    status: complete
+    files:
+      - src/classifier.rs
+      - tests/conformance_classifier.rs
   - id: nushell-completion
     title: Nushell completion generation
     description: >
@@ -24,6 +47,19 @@ items:
     files:
       - src/cmd/
 log:
+  - date: 20260906:093437
+    session: 5 (handoff update)
+    summary: >
+      Inspected git status, tracked and untracked diffs, history, existing
+      handoff files, and doob task state. There are 0 commits after the prior
+      handoff commit 1ecef52, based on `git rev-list --count 1ecef52..HEAD`.
+      main remains one commit ahead of origin/main because 1ecef52 is the
+      unpushed prior handoff commit. No tracked source or configuration changes
+      are present; five unrelated .DS_Store files are untracked. Tests were not
+      run for this update. No version files or version numbers changed; the
+      package version remains 0.1.4. Canonical task status is three complete
+      and one open; doob returned no records for projects cnbl or cannibalizer.
+    commits: []
   - date: 20260823:082952
     session: 4 (handoff sweep)
     summary: >

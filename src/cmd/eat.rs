@@ -22,6 +22,7 @@ pub struct EatConfig<'a> {
     pub dry_run: bool,
 }
 
+/// Applies or previews routing decisions by archiving originals and copying scaffolds.
 pub fn run(cfg: &EatConfig<'_>) -> anyhow::Result<()> {
     let decisions = read_plan(cfg.input)?;
 

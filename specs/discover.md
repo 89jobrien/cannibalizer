@@ -17,7 +17,7 @@ the map automatically.
 
 ## CLI Interface
 
-```
+```text
 cnbl discover [--path <DIR>] [--output <FILE>]
 ```
 
@@ -515,7 +515,7 @@ pub struct RepoInfo {
 
 ### CLI Extension
 
-```
+```text
 cnbl discover [--path <DIR>] [--output <FILE>] [--embed] [--embed-model <MODEL>]
 ```
 

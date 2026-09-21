@@ -21,7 +21,7 @@ Rust edition 2024. Single-crate binary (`cnbl`), no workspace.
 cnbl has a 4-stage pipeline where each stage reads JSONL from the
 previous stage (stdin or `--input FILE`):
 
-```
+```text
 scan  -->  plan  -->  gen  -->  eat
 ```
 
@@ -37,7 +37,7 @@ then `cnbl plan --input scan.jsonl --repo-map repos.json --dry-run`
 
 ## Architecture
 
-```
+```text
 src/
   main.rs          -- CLI entrypoint, default paths
   cli.rs           -- clap arg definitions (Command enum)

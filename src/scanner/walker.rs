@@ -1,3 +1,5 @@
+//! Recursively discovers source files while applying language and ignore rules.
+
 use std::path::{Path, PathBuf};
 
 use crate::model::SourceLang;

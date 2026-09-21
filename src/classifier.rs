@@ -1,3 +1,5 @@
+//! Classifies parsed source files into harvest categories using an ordered rule chain.
+
 use std::path::Path;
 
 use crate::{model::ItemKind, scanner::parser::ParsedFile};
@@ -207,31 +209,31 @@ pub mod rules {
 /// | 9a       | is_glue         | Glue         | content |
 /// | --       | fallthrough     | Discard      | --      |
 pub fn classify(parsed: &ParsedFile, path: &Path) -> ItemKind {
-    // 1
+    // Rule 1: test, spec, and fuzz paths are test harnesses.
     if rules::is_test_harness(path) {
         return ItemKind::TestHarness;
     }
-    // 2
+    // Rule 2: fixture paths are discarded.
     if rules::is_fixture(path) {
         return ItemKind::Discard;
     }
-    // 3
+    // Rule 3: shell sources are scripts.
     if rules::is_script(parsed) {
         return ItemKind::Script;
     }
-    // 4
+    // Rule 4: Markdown sources are specifications.
     if rules::is_spec(parsed) {
         return ItemKind::Spec;
     }
-    // 5
+    // Rule 5: data and tool configuration formats are configuration.
     if rules::is_config(parsed) {
         return ItemKind::Config;
     }
-    // 6
+    // Rule 6: interface-like declarations define ports.
     if rules::is_port(parsed) {
         return ItemKind::Port;
     }
-    // 7
+    // Rule 7: integration-oriented paths identify adapters.
     if rules::is_adapter(path) {
         return ItemKind::Adapter;
     }
@@ -245,11 +247,11 @@ pub fn classify(parsed: &ParsedFile, path: &Path) -> ItemKind {
     if rules::is_typescript(parsed) {
         return ItemKind::DomainLogic;
     }
-    // 9
+    // Rule 9: files with owned declarations contain domain logic.
     if rules::is_domain_logic(parsed) {
         return ItemKind::DomainLogic;
     }
-    // 9a
+    // Rule 9a: dispatch-only or empty glue files contain no owned logic.
     if rules::is_glue(parsed, path) {
         return ItemKind::Glue;
     }
@@ -772,7 +774,7 @@ mod tests {
     fn c8_nonempty_rust_zero_kinds_not_glue() {
         let contents = [
             ("fn main() {}", false),               // valid but unparsed
-            ("some content parser missed", false), // garbage
+            ("some content parser missed", false), // invalid Rust-like text
             ("   \n\n  \t  ", true),               // whitespace-only (Glue OK)
         ];
         for (raw, expect_glue) in &contents {

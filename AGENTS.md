@@ -30,7 +30,7 @@ Cannibalizer is a 4-stage pipeline for harvesting code from foreign repositories
 integrating them into the Rust ecosystem via hexagonal architecture (domain/ports
 /adapters crates).
 
-```
+```text
 scan  -->  plan  -->  gen  -->  eat
 ```
 
@@ -48,7 +48,7 @@ then `cnbl plan --input scan.jsonl --repo-map repos.json --dry-run`
 
 ### Source Code Layout
 
-```
+```text
 src/
   main.rs          -- CLI entrypoint, default paths
   cli.rs           -- clap arg definitions (Command enum)

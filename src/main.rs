@@ -1,3 +1,5 @@
+//! Parses `cnbl` arguments and dispatches pipeline subcommands.
+
 use std::path::PathBuf;
 
 use clap::{CommandFactory, Parser};

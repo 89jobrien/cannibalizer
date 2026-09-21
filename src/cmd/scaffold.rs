@@ -16,6 +16,7 @@ use crate::{
 // COMMAND
 // ============================================================================
 
+/// Generates hexagonal Rust scaffolds for routed plan entries.
 pub fn run(input: Option<&Path>, out_dir: &Path, force: bool) -> anyhow::Result<()> {
     let decisions = read_plan(input)?;
 

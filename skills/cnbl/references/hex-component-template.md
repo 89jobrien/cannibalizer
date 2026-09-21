@@ -5,7 +5,7 @@ port phase. Follow the writing-solid-rust skill for detailed conventions.
 
 ## Directory Layout
 
-```
+```text
 src/
   domain/
     <name>.rs       # Pure domain type — no I/O, no external deps

@@ -1,3 +1,5 @@
+//! Command-line argument definitions for the `cnbl` pipeline.
+
 use std::path::PathBuf;
 
 use clap::{Parser, Subcommand};

@@ -1,3 +1,5 @@
+//! Serializable source-language, harvest-category, and JSONL item types.
+
 use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
@@ -46,6 +48,7 @@ pub struct HarvestItem {
 }
 
 impl HarvestItem {
+    /// Serializes this harvest item as one JSONL record.
     pub fn to_jsonl_line(&self) -> String {
         serde_json::to_string(self).expect("HarvestItem serialization should never fail")
     }

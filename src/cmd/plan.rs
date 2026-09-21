@@ -36,6 +36,7 @@ pub struct PlanSummary {
 // COMMAND
 // ============================================================================
 
+/// Routes scanned items and emits JSONL decisions or a dry-run table.
 pub fn run(input: Option<&Path>, repo_map: &Path, dry_run: bool) -> anyhow::Result<()> {
     let repos = ecosystem::load_repos(repo_map)?;
     let items = read_harvest_items(input)?;
